@@ -1,0 +1,15 @@
+const { Given, When, Then, DataTable } = require("cypress-cucumber-preprocessor/steps");
+
+
+
+When(`I send a GET request`, () => {
+  
+});
+
+Then(`the GET response status should be {int}`, (arg0) => {
+    // [Then] Describes the expected outcome or result of the scenario.
+});
+
+Then(`the returned object should match the created object`, () => {
+    // [Then] Describes the expected outcome or result of the scenario.
+});

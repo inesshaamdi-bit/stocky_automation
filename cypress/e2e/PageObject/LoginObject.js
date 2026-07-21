@@ -7,7 +7,9 @@ const LoginObject = {
     RemembermeChk: 'p-checkbox[data-testid="checkbox-remember-me"]',
     ForgotPWD: 'span[data-testid="link-forgot-password"]',
     DashboardHeader: 'employee-default',
+    ErrorMessage:'div[data-testid="login-card"]',
 };
 
-export default LoginObject;
+
+module.exports = LoginObject;
 

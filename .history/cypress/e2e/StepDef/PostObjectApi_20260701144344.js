@@ -1,0 +1,9 @@
+var { Given, When, Then, DataTable } = require('@badeball/cypress-cucumber-preprocessor');
+
+Given(`I have the api endpoint {string}`, (arg0) => {
+    
+});
+
+When(`I send a post request it should return a status code of {int}`, (arg0) => {
+   
+});

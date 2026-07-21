@@ -1,0 +1,5 @@
+Feature:Get object 
+Scenario:Get an object by ID
+Given i have the api endpoint "https://api.restful-api.dev/objects"
+When i send a GET request  
+Then the reponse status should be 200 

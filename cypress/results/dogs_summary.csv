@@ -1,0 +1,284 @@
+Breed Name,Max Weight (kg),Avg Lifespan (years)
+Saint Bernard,110,9
+Spanish Mastiff,110,9
+Pyrenean Mastiff,100,11
+Caucasian Shepherd Dog,90,17.5
+Central Asian Shepherd Dog,90,13
+Irish Wolfhound,90,7
+Mastiff,90,7
+Tibetan Mastiff,90,11
+Boerboel,80,11
+Leonberger,80,9
+Tosa,80,10
+Anatolian Shepherd Dog,70,13
+Bernese Mountain Dog,70,9
+Dogue de Bordeaux,70,9
+Giant Schnauzer,70,13
+Greater Swiss Mountain Dog,70,9
+Komondor,70,11
+Neapolitan Mastiff,70,10
+Newfoundland,70,9
+Tornjak,70,13
+Romanian Carpathian Shepherd,65,13
+Akita,60,11
+Black Russian Terrier,60,11
+Estrela Mountain Dog,60,13
+Rafeiro do Alentejo,60,13
+Rottweiler,60,9
+Bullmastiff,59,9
+Bloodhound,54,11
+Great Dane,54,9
+American Bulldog,50,13
+Cane Corso,50,11
+Japanese Akitainu,50,13.5
+Kuvasz,50,13
+Old English Sheepdog,50,11
+Perro de Presa Canario,50,11
+Romanian Mioritic Shepherd Dog,50,13
+Scottish Deerhound,50,9
+Appenzeller Sennenhund,45,13.5
+Bergamasco Sheepdog,45,13.5
+Borzoi,45,11
+Dogo Argentino,45,11
+Great Pyrenees,45,11
+Hovawart,45,13
+Otterhound,45,9
+Plott,41,13
+Rhodesian Ridgeback,41,13
+American Leopard Hound,40,13.5
+American Staffordshire Terrier,40,13
+Bouvier des Flandres,40,12
+Briard,40,11
+Doberman Pinscher,40,11.5
+Dutch Shepherd,40,13
+German Shepherd Dog,40,11
+Greyhound,40,11
+Slovensky Cuvac,40,13
+Alaskan Malamute,39,13.5
+Chesapeake Bay Retriever,36,13
+Slovakian Wirehaired Pointer,35,13.5
+Spinone Italiano,35,13
+American Foxhound,34,13.5
+Curly-Coated Retriever,34,13
+Flat-Coated Retriever,34,11
+Golden Retriever,34,13
+Boxer,32,11
+Catahoula Leopard Dog,32,13
+Chow Chow,32,13.5
+Clumber Spaniel,32,13
+Dalmatian,32,12
+German Longhaired Pointer,32,13
+German Wirehaired Pointer,32,13
+Gordon Setter,32,13
+Irish Red and White Setter,32,13
+Irish Setter,32,13
+Irish Water Spaniel,32,13
+Labrador Retriever,32,13
+American English Coonhound,30,13
+Australian Shepherd,30,13.5
+Azawakh,30,13
+Barbet,30,13
+Bavarian Mountain Scent Houn,30,13.5
+Beauceron,30,13
+Belgian Laekenois,30,13.5
+Belgian Malinois,30,13
+Belgian Sheepdog,30,13
+Black and Tan Coonhound,30,13.5
+Bluetick Coonhound,30,13
+Bohemian Shepherd,30,13
+Border Collie,30,14
+Bracco Italiano,30,13
+Braque du Bourbonnais,30,13.5
+Braque Francais Pyrenean,30,13
+Broholmer,30,9
+Collie,30,13
+Czechoslovakian Vlcak,30,13
+English Setter,30,13
+Entlebucher Mountain Dog,30,13
+Eurasier,30,13.5
+French Spaniel,30,13.5
+German Shorthaired Pointer,30,13
+Grand Basset Griffon Vendéen,30,13.5
+Hokkaido,30,13.5
+Karelian Bear Dog,30,13.5
+Kishu Ken,30,13.5
+Lhasa Apso,30,15
+Mountain Cur,30,13.5
+Pointer,30,13
+Poodle (Standard),30,13.5
+Portuguese Pointer,30,13
+Portuguese Sheepdog,30,13
+Portuguese Water Dog,30,13.5
+Pudelpointer,30,13.5
+Redbone Coonhound,30,13
+Saluki,30,13
+Samoyed,30,13
+Segugio Italiano,30,13.5
+Sloughi,30,13
+Slovensky Kopov,30,13
+Transylvanian Hound,30,13
+Treeing Tennessee Brindle,30,13
+Treeing Walker Coonhound,30,13
+Vizsla,30,13.5
+Weimaraner,30,13
+Wetterhoun,30,13
+Wirehaired Vizsla,30,13.5
+Yakutian Laika,30,13.5
+Basset Hound,29,13
+Chinook,29,13
+English Foxhound,29,13.5
+Afghan Hound,27,13
+Siberian Husky,27,13
+Sussex Spaniel,27,13.5
+Wirehaired Pointing Griffon,27,13
+Basset Fauve de Bretagne,25,13.5
+Bearded Collie,25,13
+Belgian Tervuren,25,13.5
+Berger Picard,25,13
+Brittany,25,13
+Bulldog,25,9
+Chinese Shar-Pei,25,13
+Hamiltonstovare,25,13
+Hanoverian Scenthound,25,13
+Harrier,25,13.5
+Ibizan Hound,25,13.5
+Norwegian Elkhound,25,13.5
+Pharaoh Hound,25,13
+Soft Coated Wheaten Terrier,25,13.5
+Stabyhoun,25,13.5
+Thai Ridgeback,25,13
+Welsh Springer Spaniel,25,13.5
+Airedale Terrier,23,13
+Bull Terrier,22,13.5
+Croatian Sheepdog,22,13.5
+Drentsche Patrijshond,22,13
+Shikoku,22,13.5
+Spanish Water Dog,22,13
+Standard Schnauzer,22,13.5
+American Eskimo Dog,20,13.5
+American Water Spaniel,20,13
+Australian Cattle Dog,20,13.5
+Australian Kelpie,20,13
+Australian Stumpy Tail Cattle Dog,20,13.5
+Barbado da Terceira,20,13.5
+Canaan Dog,20,13
+Deutscher Wachtelhund,20,13
+Finnish Lapphund,20,13
+Icelandic Sheepdog,20,15
+Kai Ken,20,13.5
+Lagotto Romagnolo,20,13.5
+Lapponian Herder,20,13
+Polish Lowland Sheepdog,20,13
+Schapendoes,20,13.5
+Small Munsterlander,20,13.5
+Swedish Lapphund,20,13
+Working Kelpie,20,13.5
+Field Spaniel,18,13
+Keeshond,18,13.5
+English Springer Spaniel,17,13
+Kerry Blue Terrier,17,13
+Staffordshire Bull Terrier,17,13
+Boykin Spaniel,16,13.5
+English Cocker Spaniel,16,13
+Finnish Spitz,16,15
+Glen of Imaal Terrier,16,13
+Norwegian Buhund,16,13
+Nova Scotia Duck Tolling Retriever,16,13
+Petit Basset Griffon Vendéen,16,13
+Pumi,16,13.5
+Swedish Vallhund,16,13.5
+Cardigan Welsh Corgi,15,13.5
+Cocker Spaniel,15,13.5
+Danish-Swedish Farmdog,15,13
+Drever,15,13
+German Pinscher,15,13.5
+Jindo,15,13.5
+Mudi,15,13.5
+Nederlandse Kooikerhondje,15,13.5
+Peruvian Inca Orchid,15,13.5
+Pyrenean Shepherd,15,13.5
+Taiwan Dog,15,13.5
+Whippet,15,13.5
+Xoloitzcuintli,15,13.5
+Carolina Dog,14,13
+Cirneco dell'Etna,14,13
+French Bulldog,14,11
+Miniature American Shepherd,14,13
+Miniature Bull Terrier,14,13.5
+Puli,14,13.5
+Shetland Sheepdog,14,13.5
+Pembroke Welsh Corgi,13,13.5
+Beagle,11,13.5
+Boston Terrier,11,13
+Dandie Dinmont Terrier,11,13
+Lancashire Heeler,11,13.5
+Teddy Roosevelt Terrier,11,13.5
+Basenji,10,15
+Jagdterrier,10,13.5
+Norrbottenspets,10,13.5
+Porcelaine,10,13.5
+Portuguese Podengo,10,13
+Scottish Terrier,10,13.5
+Sealyham Terrier,10,13
+Shiba Inu,10,13.5
+Bedlington Terrier,9,13
+Dachshund,9,13.5
+Irish Terrier,9,13.5
+Lakeland Terrier,9,13.5
+Norwegian Lundehund,9,13.5
+Welsh Terrier,9,13.5
+Border Terrier,8,15
+Cavalier King Charles Spaniel,8,13.5
+Cesky Terrier,8,13
+Parson Russell Terrier,8,13
+Pug,8,13.5
+Skye Terrier,8,13.5
+Tibetan Terrier,8,15
+Alaskan Klee Kai,7,13.5
+American Hairless Terrier,7,13
+Bolognese,7,15
+German Spitz,7,15
+Japanese Spitz,7,13.5
+Löwchen,7,13.5
+Manchester Terrier (Standard),7,13.5
+Miniature Schnauzer,7,13.5
+Pekingese,7,13
+Poodle (Miniature),7,15
+Russell Terrier,7,13
+Schipperke,7,16
+Shih Tzu,7,15
+Silky Terrier,7,13.5
+Smooth Fox Terrier,7,13.5
+Tibetan Spaniel,7,15
+West Highland White Terrier,7,13.5
+Wire Fox Terrier,7,13.5
+Australian Terrier,6,15
+Cairn Terrier,6,15
+Coton de Tulear,6,13.5
+Kromfohrlander,6,13
+Norfolk Terrier,6,13.5
+Norwich Terrier,6,13.5
+Portuguese Podengo Pequeno,6,13.5
+Rat Terrier,6,15
+Volpino Italiano,6,13.5
+Affenpinscher,5,15
+Bichon Frise,5,15
+Chinese Crested,5,15
+English Toy Spaniel,5,15
+Havanese,5,15
+Italian Greyhound,5,15
+Manchester Terrier (Toy),5,13.5
+Pomeranian,5,14
+Russian Tsvetnaya Bolonka,5,15
+Brussels Griffon,4,13.5
+Japanese Chin,4,13
+Japanese Terrier,4,17.5
+Maltese,4,13
+Miniature Pinscher,4,15
+Papillon,4,13.5
+Poodle (Toy),4,15
+Biewer Terrier,3,15
+Chihuahua,3,15
+Russian Toy,3,13
+Toy Fox Terrier,3,15
+Yorkshire Terrier,3,13.5

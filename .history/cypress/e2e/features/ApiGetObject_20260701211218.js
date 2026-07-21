@@ -1,0 +1,13 @@
+
+
+Given(`i have the api endpoint {string}`, (arg0) => {
+   
+});
+
+When(`i send a GET request`, () => {
+   
+});
+
+Then(`the reponse status should be {int}`, (arg0) => {
+    
+});

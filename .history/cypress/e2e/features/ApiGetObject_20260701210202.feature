@@ -1,0 +1,2 @@
+Feature:Get object 
+scenario

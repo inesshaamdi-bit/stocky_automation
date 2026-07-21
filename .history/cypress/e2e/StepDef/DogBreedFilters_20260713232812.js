@@ -1,0 +1,367 @@
+const { Given, When, Then, Before } = require("cypress-cucumber-preprocessor/steps");
+
+const DOG_API_BASE_URL = "https://dogapi.dog/api/v2";
+
+// Helper function to format number to 1 decimal place
+function formatToDecimal(num) {
+  return parseFloat(num.toFixed(1));
+}
+
+// Helper function to calculate max weight
+function getMaxWeight(breed) {
+  const maleMax = breed.attributes.male_weight?.max || 0;
+  const femaleMax = breed.attributes.female_weight?.max || 0;
+  return Math.max(maleMax, femaleMax);
+}
+
+// Helper function to calculate average lifespan
+function getAvgLifespan(breed) {
+  const lifeMin = breed.attributes.life?.min || 0;
+  const lifeMax = breed.attributes.life?.max || 0;
+  return formatToDecimal((lifeMin + lifeMax) / 2);
+}
+
+// Helper function to generate CSV content
+function generateCsvContent(breeds, sortBy = "weight") {
+  let sortedBreeds = [...breeds];
+
+  // Sort by Max Weight descending (default)
+  sortedBreeds.sort((a, b) => {
+    return getMaxWeight(b) - getMaxWeight(a);
+  });
+
+  // Create CSV header
+  let csvContent = "Breed Name,Max Weight (kg),Avg Lifespan (years)\n";
+
+  // Add each breed as a CSV row
+  sortedBreeds.forEach(breed => {
+    const breedName = breed.attributes.name;
+    const maxWeight = formatToDecimal(getMaxWeight(breed));
+    const avgLifespan = getAvgLifespan(breed);
+
+    csvContent += `${breedName},${maxWeight},${avgLifespan}\n`;
+  });
+
+  return csvContent;
+}
+
+// Display table in console
+function displayTable(breeds, title = "Dog Breeds") {
+  cy.log(`=== ${title} ===`);
+  
+  const tableData = breeds.map(breed => ({
+    "Breed Name": breed.attributes.name,
+    "Max Weight (kg)": formatToDecimal(getMaxWeight(breed)),
+    "Avg Lifespan (years)": getAvgLifespan(breed)
+  }));
+
+  cy.log(JSON.stringify(tableData, null, 2));
+}
+
+
+Given(`the Dog API endpoint is available`, () => {
+  cy.request({
+    method: "GET",
+    url: `${DOG_API_BASE_URL}/breeds?page[size]=1`,
+    headers: {
+      "Content-Type": "application/json"
+    }
+  }).then(response => {
+    cy.log("Dog API endpoint is available");
+    expect(response.status).to.equal(200);
+  });
+});
+
+
+When(`I retrieve all dog breeds with maximum {int} results`, (pageSize) => {
+  cy.request({
+    method: "GET",
+    url: `${DOG_API_BASE_URL}/breeds?page[size]=${pageSize}`,
+    headers: {
+      "Content-Type": "application/json"
+    }
+  }).then(response => {
+    expect(response.status).to.equal(200);
+    expect(response.body).to.have.property("data");
+    expect(response.body.data).to.be.an("array");
+
+    cy.wrap(response.body.data).as("breedsData");
+  });
+});
+
+When(`I retrieve dog breeds with page size {int}`, (pageSize) => {
+  cy.request({
+    method: "GET",
+    url: `${DOG_API_BASE_URL}/breeds?page[size]=${pageSize}`,
+    headers: {
+      "Content-Type": "application/json"
+    }
+  }).then(response => {
+    expect(response.status).to.equal(200);
+    expect(response.body).to.have.property("data");
+
+    cy.wrap(response.body.data).as("breedsData");
+  });
+});
+
+When(`I retrieve all dog breeds`, () => {
+  cy.request({
+    method: "GET",
+    url: `${DOG_API_BASE_URL}/breeds?page[size]=50`,
+    headers: {
+      "Content-Type": "application/json"
+    }
+  }).then(response => {
+    expect(response.status).to.equal(200);
+    expect(response.body).to.have.property("data");
+
+    cy.wrap(response.body.data).as("breedsData");
+  });
+});
+
+Then(`the response should contain breed data with weight information`, function() {
+  cy.get("@breedsData").then(breeds => {
+    expect(breeds).to.be.an("array");
+    expect(breeds.length).to.be.greaterThan(0);
+
+    breeds.forEach(breed => {
+      expect(breed).to.have.property("attributes");
+      expect(breed.attributes).to.have.property("name");
+      expect(breed.attributes).to.have.property("male_weight");
+      expect(breed.attributes).to.have.property("female_weight");
+    });
+  });
+});
+
+Then(`each breed should have male_weight and female_weight attributes`, function() {
+  cy.get("@breedsData").then(breeds => {
+    breeds.forEach(breed => {
+      expect(breed.attributes.male_weight).to.have.property("min");
+      expect(breed.attributes.male_weight).to.have.property("max");
+      expect(breed.attributes.female_weight).to.have.property("min");
+      expect(breed.attributes.female_weight).to.have.property("max");
+    });
+
+    cy.log(`✓ Verified weight attributes for ${breeds.length} breeds`);
+  });
+});
+
+Then(`I should display the breeds sorted by maximum male weight`, function() {
+  cy.get("@breedsData").then(breeds => {
+    displayTable(breeds, "Breeds sorted by Max Weight");
+  });
+});
+
+Then(`the response should contain breeds with weight attributes`, function() {
+  cy.get("@breedsData").then(breeds => {
+    expect(breeds).to.be.an("array");
+    expect(breeds.length).to.be.greaterThan(0);
+
+    breeds.forEach(breed => {
+      expect(breed.attributes).to.have.property("male_weight");
+      expect(breed.attributes).to.have.property("female_weight");
+    });
+  });
+});
+
+Then(`I should be able to identify breeds with male_weight max greater than 50 kg`, function() {
+  cy.get("@breedsData").then(breeds => {
+    const heavyBreeds = breeds.filter(b => getMaxWeight(b) > 50);
+    cy.log(`Found ${heavyBreeds.length} breeds with max weight > 50 kg`);
+    expect(heavyBreeds.length).to.be.greaterThan(0);
+
+    displayTable(heavyBreeds, "Breeds with Max Weight > 50 kg");
+  });
+});
+
+Then(`I should display a table with Breed Name, Max Weight \\(kg\\), and Average Lifespan`, function() {
+  cy.get("@breedsData").then(breeds => {
+    displayTable(breeds, "Complete Breed Information");
+  });
+});
+
+
+Then(`the response should contain breed data with names`, function() {
+  cy.get("@breedsData").then(breeds => {
+    expect(breeds).to.be.an("array");
+    breeds.forEach(breed => {
+      expect(breed.attributes).to.have.property("name");
+      expect(breed.attributes.name).to.be.a("string");
+    });
+  });
+});
+
+Then(`I should be able to filter breeds by name containing {string}`, function(namePattern) {
+  cy.get("@breedsData").then(breeds => {
+    const filtered = breeds.filter(b =>
+      b.attributes.name.toLowerCase().includes(namePattern.toLowerCase())
+    );
+
+    cy.log(`Found ${filtered.length} breeds containing "${namePattern}"`);
+    expect(filtered.length).to.be.greaterThan(0);
+
+    displayTable(filtered, `Breeds containing "${namePattern}"`);
+  });
+});
+
+Then(`the filtered list should display only breeds matching the search criteria`, function() {
+  cy.get("@breedsData").then(breeds => {
+    cy.log(`Total breeds in list: ${breeds.length}`);
+  });
+});
+
+Then(`I should be able to find breeds by exact name like {string}`, function(breedName) {
+  cy.get("@breedsData").then(breeds => {
+    const found = breeds.filter(b => b.attributes.name === breedName);
+    if (found.length > 0) {
+      cy.log(`Found breed: ${breedName}`);
+      displayTable(found, `Exact Match: ${breedName}`);
+    } else {
+      cy.log(`Breed "${breedName}" not found in current results`);
+    }
+  });
+});
+
+Then(`the breed information should include name, weight, and lifespan data`, function() {
+  cy.get("@breedsData").then(breeds => {
+    breeds.forEach(breed => {
+      expect(breed.attributes).to.have.property("name");
+      expect(breed.attributes).to.have.property("male_weight");
+      expect(breed.attributes).to.have.property("female_weight");
+      expect(breed.attributes).to.have.property("life");
+    });
+
+    cy.log("✓ All breeds have required data");
+  });
+});
+
+Then(`I should display a summary table with matched breeds`, function() {
+  cy.get("@breedsData").then(breeds => {
+    displayTable(breeds, "Summary of Matched Breeds");
+  });
+});
+
+// ====================== AGE/LIFESPAN FILTERING STEPS ======================
+
+Then(`the response should contain breed data with life span information`, () => {
+    cy.log("[Then] Verify breed data contains lifespan information");
+    
+    expect(apiResponse).to.have.property("data");
+    apiResponse.data.forEach((breed) => {
+        expect(breed.attributes).to.have.property("life");
+        expect(breed.attributes.life).to.have.property("min");
+        expect(breed.attributes.life).to.have.property("max");
+    });
+    
+    cy.log("[PASS] All breeds have lifespan information");
+});
+
+Then(`each breed should have life.min and life.max attributes`, () => {
+    cy.log("[Then] Verify each breed has life.min and life.max");
+    
+    apiResponse.data.forEach((breed) => {
+        expect(breed.attributes.life).to.have.property("min");
+        expect(breed.attributes.life).to.have.property("max");
+        expect(breed.attributes.life.min).to.be.a("number").and.greaterThan(0);
+        expect(breed.attributes.life.max).to.be.a("number").and.greaterThan(breed.attributes.life.min);
+    });
+    
+    cy.log("[PASS] All breeds have valid lifespan attributes");
+});
+
+Then(`I should sort breeds by average lifespan in descending order`, () => {
+    cy.log("[Then] Sort breeds by average lifespan (descending)");
+    
+    filteredBreeds = apiResponse.data.sort((a, b) => {
+        const avgA = (a.attributes.life.min + a.attributes.life.max) / 2;
+        const avgB = (b.attributes.life.min + b.attributes.life.max) / 2;
+        return avgB - avgA;
+    });
+    
+    cy.log(`[INFO] Sorted ${filteredBreeds.length} breeds by lifespan`);
+});
+
+Then(`the response should contain lifespan data for each breed`, () => {
+    cy.log("[Then] Verify lifespan data in response");
+    
+    expect(apiResponse).to.have.property("data");
+    expect(apiResponse.data.length).to.be.greaterThan(0);
+    
+    apiResponse.data.forEach((breed) => {
+        expect(breed.attributes).to.have.property("life");
+    });
+    
+    cy.log("[PASS] All breeds have lifespan data");
+});
+
+Then(`I should be able to identify breeds with average lifespan greater than {int} years`, (yearsThreshold) => {
+    cy.log(`[Then] Identify breeds with average lifespan > ${yearsThreshold} years`);
+    
+    const longLivedBreeds = apiResponse.data.filter((breed) => {
+        const avgLifespan = (breed.attributes.life.min + breed.attributes.life.max) / 2;
+        return avgLifespan > yearsThreshold;
+    });
+    
+    cy.log(`[INFO] Found ${longLivedBreeds.length} breeds with lifespan > ${yearsThreshold} years`);
+    expect(longLivedBreeds.length).to.be.greaterThan(0);
+});
+
+Then(`I should identify breeds with average lifespan less than {int} years`, (yearsThreshold) => {
+    cy.log(`[Then] Identify breeds with average lifespan < ${yearsThreshold} years`);
+    
+    const shortLivedBreeds = apiResponse.data.filter((breed) => {
+        const avgLifespan = (breed.attributes.life.min + breed.attributes.life.max) / 2;
+        return avgLifespan < yearsThreshold;
+    });
+    
+    cy.log(`[INFO] Found ${shortLivedBreeds.length} breeds with lifespan < ${yearsThreshold} years`);
+    expect(shortLivedBreeds.length).to.be.greaterThan(0);
+});
+
+Then(`I should display a sorted table with Breed Name, Max Weight \\(kg\\), and Avg Lifespan`, () => {
+    cy.log("[Then] Display sorted table with breed information");
+    
+    // Sort by average lifespan (descending)
+    const sortedBreeds = apiResponse.data.sort((a, b) => {
+        const avgA = (a.attributes.life.min + a.attributes.life.max) / 2;
+        const avgB = (b.attributes.life.min + b.attributes.life.max) / 2;
+        return avgB - avgA;
+    });
+    
+    const tableData = sortedBreeds.map((breed) => {
+        const avgLifespan = (breed.attributes.life.min + breed.attributes.life.max) / 2;
+        return {
+            "Breed Name": breed.attributes.name,
+            "Max Weight (kg)": breed.attributes.male_weight.max,
+            "Avg Lifespan (years)": avgLifespan.toFixed(1),
+        };
+    });
+    
+    cy.log("[TABLE] Breeds sorted by average lifespan:");
+    console.table(tableData);
+    
+    cy.log(`[PASS] Displayed sorted table with ${sortedBreeds.length} breeds`);
+});
+
+Then(`I should display a table with Breed Name, Max Weight \\(kg\\), and Average Lifespan`, () => {
+    cy.log("[Then] Display table with breed information");
+    
+    // Sort by weight (descending)
+    const sortedBreeds = apiResponse.data.sort((a, b) => {
+        return b.attributes.male_weight.max - a.attributes.male_weight.max;
+    });
+    
+    const tableData = sortedBreeds.map((breed) => {
+        const avgLifespan = (breed.attributes.life.min + breed.attributes.life.max) / 2;
+        return {
+            "Breed Name": breed.attributes.name,
+            "Max Weight (kg)": breed.attributes.male_weight.max,
+            "Avg Lifespan (years)": avgLifespan.toFixed(1),
+        };
+    });
+    
+    cy.log("[TABLE] Breeds data with weight and lifespan:");
+    console.table(tableData);
+    
+    cy.log(`[PASS] Displayed table with ${sortedBreeds.length} breeds`);
+});

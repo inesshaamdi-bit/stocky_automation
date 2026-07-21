@@ -1,0 +1,46 @@
+const { Given, When, Then, DataTable } = require("cypress-cucumber-preprocessor/steps");
+
+let endpoint
+
+Given(`i have the Api endpoint "{string}`, (url) => {
+
+   endpoint = url; 
+    
+});
+
+When(`i send a post request`, () => {
+      cy.log(' Sends a POST request .')
+  
+const randomString = Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, 7);
+const randomeName= `autoTest_${randomString}`
+cont randomePrice= `PriceAuto_${ran}`
+
+    cy.request({
+        method: 'POST',
+        url: endpoint,
+        const body = {
+            name: randomeName,
+            data: {
+                "year": 2026,
+                price: randomePrice,
+                CPU model: randomString,
+                "Hard disk size": "1 TB"
+            }
+        },
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    }).then((response) => {
+        expect(response.status).to.eq(200)
+        expect(response.body).to.have.property('id')
+        createdPostId = response.body.id
+        cy.log(`Created post with ID: ${createdPostId}`)
+    })
+   
+    
+});
+
+Then(`the response status should be {int}`, (arg0) => {
+    cy.log(' Check the response .')
+    
+});
