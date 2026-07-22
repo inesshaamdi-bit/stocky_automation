@@ -1,5 +1,5 @@
 import { Given, When, Then, DataTable } from "cypress-cucumber-preprocessor/steps";
-import LoginObject from '../Page_Objects/LoginObject'
+import LoginObject from '../PageObject/LoginObject'
 
 
 Given(`I am on the login page`, () => {
