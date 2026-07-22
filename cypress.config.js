@@ -2,36 +2,39 @@ const { defineConfig } = require("cypress");
 const cucumber = require('cypress-cucumber-preprocessor').default;
 
 module.exports = defineConfig({
+  // Desactivation du warning de securite Cypress v13+
+  allowCypressEnv: true,
+
+  // Déclaration des variables d'environnement
   env: {
     USERNAME: 'EmployeeTestAuto',
     PASSWORD: '123'
   },
 
+  // Configuration de la vidéo
+  video: true,
 
-reporter: 'cypress-mochawesome-reporter',
-video: true,
-reporterOptions: {
+  // Configuration unique du Reporter Mochawesome
+  reporter: 'cypress-mochawesome-reporter',
+  reporterOptions: {
+    reportDir: 'cypress/reports/html', // Harmonisé en minuscules
     charts: true,
-    reportPageTitle: 'test results',
+    reportPageTitle: 'Test Results',
     inlineAssets: true,
     saveAllAttempts: true,
     html: true,
+    json: true,
     overwrite: true,
-    timestamp: 'mmddyyyy_HHMMss',
-    reportDir: 'cypress/Reports/Mochawesome-report'
-},
-
+    timestamp: 'mmddyyyy_HHMMss'
+  },
 
   e2e: {
     setupNodeEvents(on, config) {
-      // Initialize cypress-mochawesome-reporter plugin
+      // Configuration des plugins (Mochawesome + Cucumber)
       require('cypress-mochawesome-reporter/plugin')(on);
-      // Setup cucumber preprocessor
       on('file:preprocessor', cucumber());
-      return config;
     },
     supportFile: false,
-    baseUrl: "https://api.restful-api.dev",
-    specPattern: "cypress/e2e/**/*.feature"
-  }
+    specPattern: 'cypress/e2e/**/*.feature',
+  },
 });
