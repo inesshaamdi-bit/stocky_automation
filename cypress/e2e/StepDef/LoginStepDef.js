@@ -4,12 +4,14 @@ import LoginObject from '../PageObject/LoginObject'
 Given(`I am on the login page`, () => {
     // [Given] Sets up the initial state of the system.
     cy.visit(LoginObject.url)
-    cy.wait(1000)
-    cy.get(LoginObject.loginCard).should('be.visible').invoke('text').then(t => {
-        const txt = t.trim()
-        const allowed = ['Welcome Back', 'Bon retour', 'Another']
-        expect(allowed.some(a => txt.includes(a))).to.be.true
-    })
+
+    cy.get(LoginObject.loginCard)
+        .should('be.visible')
+        .should(($el) => {
+            const txt = $el.text().trim()
+            const allowed = ['Welcome Back', 'Bon retour', 'Another']
+            expect(allowed.some(a => txt.includes(a)), `Texte trouvé: "${txt}"`).to.be.true
+        })
 });
 
 When(`I enter valid credentials`, () => {
@@ -21,36 +23,33 @@ When(`I enter valid credentials`, () => {
 
 Then(`I should be redirected to the dashboard page`, () => {
     // [Then] Describes the expected outcome or result of the scenario.
-    cy.get(LoginObject.DashboardHeader).should('be.visible').invoke('text').then(t => {
-        const txt = t.trim()
-        const allowed = ['Dashboard', 'Tableau', 'Another']
-        expect(allowed.some(a => txt.includes(a))).to.be.true
-})
-cy.screenshot()
+    cy.get(LoginObject.DashboardHeader)
+        .should('be.visible')
+        .should(($el) => {
+            const txt = $el.text().trim()
+            const allowed = ['Dashboard', 'Tableau', 'Another']
+            expect(allowed.some(a => txt.includes(a)), `Texte trouvé: "${txt}"`).to.be.true
+        })
+    cy.screenshot()
 });
+
 When(`I enter {string} in the username fieled`, (username) => {
     // [When] Describes the action or event that triggers the scenario.
-
-    if(username){
+    if (username) {
         cy.get(LoginObject.IdentifierInput).type(username)
-    }else{
+    } else {
         cy.get(LoginObject.IdentifierInput).clear()
-    
     }
 });
 
 When(`I enter {string} in the password fieled`, (password) => {
     // [When] Describes the action or event that triggers the scenario.
-
-       if(password) {
+    if (password) {
         cy.get(LoginObject.PasswordInput).type(password)
-    }else{
+    } else {
         cy.get(LoginObject.PasswordInput).clear()
-    
     }
 });
-
-
 
 When(`i click the login button`, () => {
     // [When] Describes the action or event that triggers the scenario.
@@ -63,5 +62,6 @@ Then(`I should see an error message {string}"`, (message) => {
 });
 
 //const prenom = testauto_${Math.random().toString(36).replace(/'[^a-z]+/g, '').substring(0, 7)}
+
 
 
